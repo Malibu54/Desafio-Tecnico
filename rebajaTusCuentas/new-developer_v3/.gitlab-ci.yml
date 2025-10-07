@@ -1,0 +1,41 @@
+
+---
+
+## ⚙️ `.gitlab-ci.yml`
+
+```yaml
+stages:
+  - build
+  - lint
+  - test
+
+variables:
+  PYTHONPATH: "$CI_PROJECT_DIR"
+
+# Imagen base
+image: python:3.11-slim
+
+before_script:
+  - pip install --no-cache-dir pytest flake8
+
+build:
+  stage: build
+  script:
+    - echo "Building project structure..."
+    - mkdir -p build_output
+    - echo "Build successful" > build_output/info.txt
+  artifacts:
+    paths:
+      - build_output/
+
+lint:
+  stage: lint
+  script:
+    - echo "Running flake8 linting..."
+    - flake8 two_sum tests
+
+test:
+  stage: test
+  script:
+    - echo "Running pytest unit tests..."
+    - pytest -q --disable-warnings
